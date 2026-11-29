@@ -1,0 +1,16 @@
+{
+  "name": "q-shield-frontend",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Independent frontend prototype for Q-SHIELD 2.1",
+  "scripts": {
+    "build": "tsc -p tsconfig.json && node scripts/copy-assets.mjs",
+    "dev": "npm run build && python3 ../scripts/serve_frontend.py",
+    "start": "python3 ../scripts/serve_frontend.py",
+    "test": "npm run build && node --test tests/*.test.mjs"
+  },
+  "devDependencies": {
+    "typescript": "^5.8.3"
+  }
+}

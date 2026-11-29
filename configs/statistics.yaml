@@ -1,0 +1,37 @@
+config_version: 1
+status: CANDIDATE_PENDING_PHASE0_TEAM_SIGNOFF
+reference:
+  metric: full_distribution_TVD
+  epsilon: 0.05
+  alpha: 0.05
+  interval_method: weissman_conservative_radius
+  outcome_alphabet: known_fixed_K
+  sampling_assumption: independent_categorical_shots_from_one_stationary_distribution
+  labels:
+    DEGRADED: "lower_bound > epsilon"
+    WITHIN_TOLERANCE: "upper_bound <= epsilon"
+    INDETERMINATE: "lower_bound <= epsilon < upper_bound"
+    indeterminate_must_not_be_coerced: true
+study:
+  repetitions: 2000
+  seed: 20261129
+  alphabet_sizes: [2, 4, 8, 16]
+  shot_budgets: [1024, 4096, 16384]
+  ideal_profiles: [dense_uniform, sparse_support, nonuniform]
+  degraded_true_tvd: 0.15
+  coverage_interval: wilson_95_for_monte_carlo_proportion
+shot_feasibility:
+  radius_target: "epsilon / 2"
+  reference_shots: 100000
+  alphabet_sizes: [2, 4, 8, 16, 32, 64, 256, 1024]
+notes:
+  - Thresholds are provisional and require Phase 0 team sign-off.
+  - Weissman is a conservative baseline, not a sharper method selected by empirical convenience.
+  - Do not apply stationary-i.i.d. bounds to pooled nonstationary executions.
+  - Monte Carlo studies are simulation diagnostics, not hardware evidence.
+  - Proxy observables require separate metric names and interpretations; none is relabeled as full TVD.
+
+phase4b:
+  stationarity_config: configs/stationarity.yaml
+  required_before_temporal_iid_claims: true
+  pooled_iid_interval_policy: suppress_unless_separately_justified

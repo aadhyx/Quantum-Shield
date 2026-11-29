@@ -1,0 +1,21 @@
+config_version: 1
+status: CANDIDATE_PENDING_PHASE0_TEAM_SIGNOFF
+experiment:
+  project: Q-SHIELD 2.1
+  team: Ascendants
+  execution_mode: simulation_first
+  seed: 20261128
+  deterministic_seeds: true
+  seed_note: >-
+    Global Python/NumPy seeds are recorded; simulator and transpiler seeds must be passed explicitly to each call.
+  split:
+    method: chronological_contiguous_windows
+    train_fraction: 0.60
+    validation_fraction: 0.20
+    test_fraction: 0.20
+    random_row_split_allowed: false
+  data_partitioning:
+    paired_target_probe_same_partition: true
+    same_execution_block_same_partition: true
+    same_calibration_window_same_partition: true
+  final_test_locked_until_choices_frozen: true

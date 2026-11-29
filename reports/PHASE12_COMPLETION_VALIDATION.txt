@@ -1,0 +1,40 @@
+Q-SHIELD 2.1 — Phase 12 local completion validation
+Date: 2026-11-29
+Scope: non-adversarial software and reproducibility checks only; stress testing is deferred.
+
+Full test suite
+  Command: pytest -q
+  Result: 154 passed, 2 skipped.
+  Skips: optional Phase 5 Aer integration and optional Qiskit workload-lab integration;
+         Qiskit and Qiskit Aer could not be installed because package-index DNS failed.
+
+Static/runtime checks
+  Python compilation: python -m compileall -q src dashboard experiments — passed.
+  Core package wheel: built qshield-0.1.0-py3-none-any.whl — passed.
+  Wheel smoke test: installed to an isolated target with --no-deps, imported qshield,
+                    and constructed EvidenceReport — passed.
+  YAML configuration parsing: 14 files — passed.
+  Phase 7–12 experiment CLI --help: 8 scripts — passed.
+  Bundled synthetic evidence JSON: Pydantic schema validation — passed.
+  Evidence provenance labels: validated against the explicit enum — passed.
+  Missing aggregate_quality and temporal_stability fields: remain missing, not inferred — passed.
+
+Dashboard tests
+  Headless contract validates the six sections, JSON upload parsing, malformed JSON rejection,
+  provenance validation, empty upload state, and JSON/CSV export payloads.
+  These tests do not establish that Streamlit itself launches in a browser; Streamlit could not
+  be installed in this environment due package-index DNS failure.
+
+External research gates — OPEN
+  No Qiskit/Aer execution was performed. No actual compiled Bell ZZ/XX or structure-matched
+  diagnostic experiment was run. No independently labelled real-device dataset is archived.
+  No IBM backend was authenticated or queried, no QPU job was submitted, and no hardware
+  shots were consumed. No H1/H2/H3 physical-device claim is supported by this package.
+
+Evidence classification
+  The two-seed analytic parity Monte Carlo study is synthetic mathematical feasibility work.
+  It is not a Qiskit/Aer simulation or physical quantum hardware evidence. The B5 selective
+  policy fails the predeclared 90% one-sided end-to-end recall lower-bound in one of the two
+  seeds; H2 is therefore not established. Physical probe qualification and H3 remain open.
+
+This validation is a baseline software-completion check, not the adversarial stress-test stage.

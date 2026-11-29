@@ -1,0 +1,37 @@
+config_version: 1
+status: CANDIDATE_REQUIRES_DATA_VALIDATION
+features:
+  feature_schema_version: "1.0.0"
+  feature_families: [workload, calibration, freshness, sensitivity]
+  reference_labels_in_features: false
+split:
+  method: chronological_grouped_four_way
+  fractions:
+    train: 0.50
+    calibration: 0.15
+    validation: 0.15
+    final_test: 0.20
+  group_key: workload_time_group
+  groups_must_not_overlap: true
+  train_must_precede_calibration: true
+  calibration_must_precede_validation: true
+  validation_must_precede_final_test: true
+calibration_forecast:
+  baselines: [persistence, rolling_mean, linear_trend]
+  random_forest: optional_requires_sufficient_history
+risk_models:
+  reference: logistic_regression
+  candidate: small_random_forest
+  nonlinear_model_requires_support: true
+probability_calibration:
+  method: platt_scaling
+  fit_partition: calibration
+  final_test_used: false
+uncertainty:
+  dimensions: [measurement, model, domain]
+  measurement: reference_measurement_uncertainty_input
+  model: grouped_bootstrap_ensemble_spread
+  domain:
+    checks: [backend_identity, workload_family, feature_range, missingness]
+    unsupported_action: abstain
+  no_positive_training_class_action: INSUFFICIENT_TRAINING_SUPPORT

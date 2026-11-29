@@ -1,0 +1,24 @@
+config_version: 1
+status: SCENARIOS_PLANNED_NOT_IMPLEMENTED
+scenarios:
+  S0: {name: stable_noise, schedule: stationary_control}
+  S1: {name: gradual_gate_error_increase, schedule: gradual_drift}
+  S2: {name: sudden_gate_error_increase, schedule: abrupt_change}
+  S3: {name: one_coupler_degradation, schedule: localized_edge_change}
+  S4: {name: readout_degradation, schedule: readout_parameter_change}
+  S5: {name: T1_T2_deterioration, schedule: thermal_parameter_change}
+  S6: {name: multiple_resources_degraded, schedule: combined_change}
+  S7: {name: temporary_spike_then_recovery, schedule: spike_and_recovery}
+mechanisms:
+  N1: {name: independent_depolarizing, status: planned}
+  N2: {name: readout_error, status: planned}
+  N3: {name: thermal_relaxation_T1_T2, status: planned}
+  N4: {name: coherent_over_rotation, status: planned}
+  N5: {name: localized_physical_edge_degradation, status: planned}
+  N6: {name: context_dependent_crosstalk, status: custom_model_required_or_unsupported}
+  N7: {name: temporal_drift, status: planned}
+rules:
+  pair_target_and_probe_under_same_noise_instance: true
+  preserve_simulator_version_and_noise_configuration: true
+  withheld_mechanisms_must_be_recorded: true
+  simulation_must_not_be_labelled_hardware_evidence: true

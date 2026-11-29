@@ -1,0 +1,117 @@
+{
+  "exit_gate_checks": {
+    "block_A_empirical_tvd_matches_0_09936": true,
+    "block_B_empirical_tvd_matches_0_10232": true,
+    "nonstationarity_flagged": true,
+    "pooled_empirical_tvd_matches_0_00148": true
+  },
+  "ideal_probabilities": [
+    0.5,
+    0.5
+  ],
+  "measurement_store": {
+    "path": "data/processed/temporal/phase4b_blueprint_counterexample.jsonl",
+    "record_ids": [
+      "822fb846dc161949c4032068ee4be86f8cf9ee003ccd766e5ccdc40ba9cba25e",
+      "89a5e24c68b303cc06587dc695cfc3e8c9dd4ccfe51993736d1cbd9d9fc1b32e"
+    ],
+    "source_type": "synthetic_fixture"
+  },
+  "result": {
+    "aggregate_counts": [
+      49852,
+      50148
+    ],
+    "aggregate_empirical_tvd": 0.001480000000000009,
+    "aggregate_shots": 100000,
+    "alpha": 0.05,
+    "assumptions": [
+      "Fixed, known outcome alphabet shared by all blocks.",
+      "Counts are in chronological, non-overlapping, predeclared time blocks.",
+      "Pearson homogeneity test assumes independent multinomial samples across compared blocks.",
+      "Within-block Weissman intervals assume independent categorical shots within each block.",
+      "Adjacent-block comparisons are corrected jointly using Holm-Bonferroni."
+    ],
+    "block_results": [
+      {
+        "block_id": "block_A",
+        "counts": [
+          29968,
+          20032
+        ],
+        "empirical_tvd": 0.09936,
+        "end_time": "2026-01-01T00:05:00+00:00",
+        "interval_alpha_bonferroni": 0.025,
+        "label": "DEGRADED",
+        "shots": 50000,
+        "simultaneous_interval": {
+          "confidence_level": 0.975,
+          "estimate": 0.09936,
+          "lower": 0.0927403122168233,
+          "method": "weissman_conservative_radius",
+          "outcome_categories": 2,
+          "radius": 0.006619687783176697,
+          "shots": 50000,
+          "upper": 0.10597968778317671
+        },
+        "start_time": "2026-01-01T00:00:00+00:00"
+      },
+      {
+        "block_id": "block_B",
+        "counts": [
+          19884,
+          30116
+        ],
+        "empirical_tvd": 0.10232,
+        "end_time": "2026-01-01T00:10:00+00:00",
+        "interval_alpha_bonferroni": 0.025,
+        "label": "DEGRADED",
+        "shots": 50000,
+        "simultaneous_interval": {
+          "confidence_level": 0.975,
+          "estimate": 0.10232,
+          "lower": 0.09570031221682329,
+          "method": "weissman_conservative_radius",
+          "outcome_categories": 2,
+          "radius": 0.006619687783176697,
+          "shots": 50000,
+          "upper": 0.1089396877831767
+        },
+        "start_time": "2026-01-01T00:05:00+00:00"
+      }
+    ],
+    "caveats": [
+      "Failure to reject a change is not proof of stationarity.",
+      "The block test does not detect arbitrary within-block drift; block duration must be predeclared and justified.",
+      "Low expected counts make a comparison indeterminate rather than permitting an unreliable asymptotic test.",
+      "Pooled TVD can conceal opposing non-ideal windows and is not a temporal-stability metric.",
+      "Temporal dependence or overdispersion within blocks can invalidate the stated multinomial/Weissman assumptions."
+    ],
+    "comparisons": [
+      {
+        "degrees_of_freedom": 1,
+        "left_block_id": "block_A",
+        "log_p_value_holm": -2038.1403701514232,
+        "log_p_value_raw": -2038.1403701514232,
+        "method": "pearson_chi_square_adjacent",
+        "minimum_expected_count": 24926.0,
+        "p_value_holm": 0.0,
+        "p_value_raw": 0.0,
+        "right_block_id": "block_B",
+        "significant_after_correction": true,
+        "statistic": 4067.5178779646394,
+        "status": "CHANGE_DETECTED"
+      }
+    ],
+    "epsilon": 0.05,
+    "number_of_blocks": 2,
+    "number_of_evaluable_comparisons": 1,
+    "number_of_planned_comparisons": 1,
+    "plan_id": "blueprint-page-14-counterexample",
+    "pooled_confidence_interval": null,
+    "pooled_inference_status": "SUPPRESSED_BY_DESIGN; pooled TVD is descriptive only. A non-significant change test does not establish stationary-i.i.d. sampling.",
+    "status": "NONSTATIONARY_DETECTED"
+  },
+  "source_reference": "Q-SHIELD 2.1 blueprint, source page 14, temporal pooling example",
+  "synthetic_or_hardware": "synthetic_counts_from_blueprint_example; not a new experiment"
+}

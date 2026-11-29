@@ -1,0 +1,14 @@
+# Direct dependency pins only; NOT a transitive lockfile. See docs/DEPENDENCY_SELECTION.md.
+pydantic==2.13.5
+PyYAML==6.0.3
+numpy==2.3.5
+scipy==1.17.0
+pandas==2.2.3
+scikit-learn==1.8.0
+qiskit==2.6.2
+qiskit-aer==0.18.4
+qiskit-ibm-runtime==0.49.0
+streamlit==1.67.0  # Optional Phase 12 dashboard extra
+pytest==9.0.2
+pytest-cov==7.0.0
+ruff==0.14.10

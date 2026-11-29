@@ -1,0 +1,112 @@
+registry_version: 0.1.0
+status: CANDIDATE_REGISTRY_PENDING_TEAM_SIGNOFF
+primary_reference_domain:
+  execution_mode: simulation_first
+  measured_qubits: [1, 2, 3, 4]
+  measurement_basis: computational_Z
+  ideal_distribution: exact_statevector_when_classically_tractable
+  discrepancy_metric: full_distribution_TVD
+  epsilon: 0.05
+  outcome_alphabet: "K = 2^n_measured_qubits"
+  primary_reference_shots: 16384
+  unsupported_scope_rule: >-
+    Do not silently substitute a proxy metric. Register a separate observable,
+    label and validation plan before admitting a workload outside this domain.
+
+benchmark_families:
+  - id: bell_pair
+    qubit_range: [2, 2]
+    candidates: [bell_phi_plus]
+    purpose: entanglement and two-qubit interaction reference
+  - id: ghz
+    qubit_range: [3, 3]
+    candidates: [ghz_3]
+    purpose: multi-qubit parity/correlation behaviour
+  - id: parity_repetition
+    qubit_range: [2, 4]
+    candidates: [parity_2, repetition_3, repetition_4]
+    purpose: parity accumulation and repeated-operation sensitivity
+  - id: linear_entangling
+    qubit_range: [3, 4]
+    candidates: [linear_chain_3, linear_chain_4]
+    purpose: linear physical interaction pattern
+  - id: ring_interactions
+    qubit_range: [3, 4]
+    candidates: [ring_3, ring_4]
+    purpose: cyclic interaction topology
+  - id: small_qft
+    qubit_range: [2, 4]
+    candidates: [qft_2, qft_3, qft_4]
+    purpose: structured phase and controlled-operation behaviour
+  - id: small_grover
+    qubit_range: [2, 4]
+    candidates: [grover_2, grover_3, grover_4]
+    purpose: algorithmic multi-gate benchmark
+  - id: selected_clifford
+    qubit_range: [1, 4]
+    candidates: [clifford_seeded_suite]
+    purpose: controlled stabilizer-like circuit diversity
+
+scenario_ids:
+  S0:
+    name: stable_noise
+    schedule: stationary_control
+  S1:
+    name: gradual_gate_error_increase
+    schedule: gradual_drift
+  S2:
+    name: sudden_gate_error_increase
+    schedule: abrupt_change
+  S3:
+    name: one_coupler_degradation
+    schedule: localized_edge_change
+  S4:
+    name: readout_degradation
+    schedule: readout_parameter_change
+  S5:
+    name: T1_T2_deterioration
+    schedule: thermal_parameter_change
+  S6:
+    name: multiple_resources_degraded
+    schedule: combined_change
+  S7:
+    name: temporary_spike_then_recovery
+    schedule: spike_and_recovery
+
+noise_mechanisms:
+  N1:
+    name: independent_depolarizing
+    implementation_status: planned
+  N2:
+    name: readout_error
+    implementation_status: planned
+  N3:
+    name: thermal_relaxation_T1_T2
+    implementation_status: planned
+  N4:
+    name: coherent_over_rotation
+    implementation_status: planned
+  N5:
+    name: localized_physical_edge_degradation
+    implementation_status: planned
+  N6:
+    name: context_dependent_crosstalk
+    implementation_status: custom_model_required_or_unsupported
+  N7:
+    name: temporal_drift
+    implementation_status: planned
+
+holdouts:
+  - unseen_noise_parameters
+  - unseen_noise_mechanisms
+  - unseen_workload_families
+  - unseen_physical_mappings
+  - later_temporal_windows
+
+rules:
+  - pair_target_and_probe_under_the_same_declared_noise_instance
+  - preserve_simulator_identity_version_and_noise_configuration
+  - record_implemented_and_withheld_mechanisms_explicitly
+  - never_label_simulation_output_as_hardware_evidence
+  - never silently approximate an unsupported noise mechanism
+  - preserve exact ideal distributions for tractable reference circuits

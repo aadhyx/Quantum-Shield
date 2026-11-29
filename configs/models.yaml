@@ -1,0 +1,12 @@
+config_version: 1
+status: CANDIDATES_ONLY_NOT_IMPLEMENTED
+calibration_forecast:
+  baselines: [persistence, rolling_mean, linear_trend]
+  optional_nonlinear: random_forest_when_data_supports_it
+workload_risk:
+  baseline_models: [age_only, calibration_only, workload_aware_logistic_regression]
+  candidate_nonlinear: random_forest
+uncertainty:
+  dimensions: [measurement, model, domain]
+  unsupported_domain_action: abstain
+  no_positive_training_examples_action: insufficient_training_support

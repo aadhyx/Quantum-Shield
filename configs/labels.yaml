@@ -1,0 +1,18 @@
+config_version: 1
+status: CANDIDATE_PENDING_PHASE0_TEAM_SIGNOFF
+reference:
+  metric: full_distribution_TVD
+  epsilon: 0.05
+  alpha: 0.05
+  measured_qubits: [1, 2, 3, 4]
+  primary_reference_shots: 16384
+  interval_method: weissman_conservative_radius
+  stationarity_unit: one_stationary_execution_block
+labels:
+  DEGRADED: "lower_bound > epsilon"
+  WITHIN_TOLERANCE: "upper_bound <= epsilon"
+  INDETERMINATE: "lower_bound <= epsilon < upper_bound"
+  indeterminate_must_not_be_coerced: true
+notes:
+  - Threshold is benchmark-specific and provisional, not a universal correctness criterion.
+  - Do not apply stationary-i.i.d. bounds to pooled nonstationary executions.

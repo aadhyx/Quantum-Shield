@@ -1,0 +1,475 @@
+{
+  "calibration_evidence": {
+    "future_targets_evaluated": 65,
+    "linear_trend": {
+      "mae": 0.00019805862516267315,
+      "n": 65,
+      "rmse": 0.00024622932070245753
+    },
+    "persistence": {
+      "mae": 0.00019578887638340757,
+      "n": 65,
+      "rmse": 0.000247215590199562
+    },
+    "provenance": "SYNTHETIC_ANALYTIC_TREND_NOT_BACKEND_CALIBRATION",
+    "rolling_mean": {
+      "mae": 0.00016653003576705318,
+      "n": 65,
+      "rmse": 0.00020700506246120698
+    }
+  },
+  "caveats": [
+    "Synthetic analytic Bernoulli/parity Monte Carlo only; not Qiskit/Aer and not physical hardware.",
+    "The full workload-aware feature includes a feature conditioned on the toy data-generating process; H1 metrics do not establish real-device prediction.",
+    "The B5 policy missed the predeclared 90% one-sided end-to-end recall lower bound for this seed; the second seed passed, so H2 is not established.",
+    "The probe qualification outcomes are mathematical proxy results, not qualification of physical Bell or compiled structure-matched diagnostics.",
+    "Aggregate circuit-distribution quality and execution-time stability are not represented by this summary and are left unreported."
+  ],
+  "decision": {
+    "H2_policy_comparison": {
+      "B1": {
+        "observed_end_to_end_recall": 0.0,
+        "passes_target": null,
+        "recall_lower_bound": 0.0,
+        "shot_saving": null,
+        "threshold": null
+      },
+      "B2": {
+        "observed_end_to_end_recall": 0.9959016393442623,
+        "passes_target": null,
+        "recall_lower_bound": 0.9807064537688774,
+        "shot_saving": 0.0,
+        "threshold": null
+      },
+      "B3": {
+        "observed_end_to_end_recall": 0.9385245901639344,
+        "passes_target": true,
+        "recall_lower_bound": 0.906915431021848,
+        "shot_saving": 0.05775075987841949,
+        "threshold": 0.07848655372708017
+      },
+      "B4": {
+        "observed_end_to_end_recall": 0.9467213114754098,
+        "passes_target": true,
+        "recall_lower_bound": 0.9166263319142733,
+        "shot_saving": 0.12765957446808507,
+        "threshold": 0.5494980854826923
+      },
+      "B5": {
+        "observed_end_to_end_recall": 0.9221311475409836,
+        "passes_target": false,
+        "recall_lower_bound": 0.8878328582398237,
+        "shot_saving": null,
+        "threshold": 0.5590859408236094
+      }
+    },
+    "Sentinel_synthetic_audit": {
+      "audited_bypassed_degraded_n": 18,
+      "audited_bypassed_n": 89,
+      "effective_sample_size": 329.0,
+      "weighted_false_negative": 18.0,
+      "weighted_false_positive": 14.0,
+      "weighted_screening_precision": 0.9416666666666667,
+      "weighted_screening_recall": 0.9262295081967213,
+      "weighted_total_population_estimate": 329.0,
+      "weighted_true_negative": 71.0,
+      "weighted_true_positive": 226.0
+    },
+    "research_gate": "OPEN \u2014 synthetic feasibility only; physical probe qualification, real independent data, Aer and hardware remain outstanding"
+  },
+  "diagnostic_result": {
+    "H3_proxy_comparison": "PAIRED_HELD_OUT_COMPARISON",
+    "paired_degraded_episodes": 244,
+    "scope_warning": "Analytic parity proxies only; no Bell ZZ/XX circuit or compiled structure-matched probe was executed."
+  },
+  "evidence_class": "SYNTHETIC_ANALYTIC_MONTE_CARLO_TOY_MODEL",
+  "generated_at": "2026-11-29T12:00:00+00:00",
+  "project": "Q-SHIELD 2.1",
+  "qualifications": [
+    {
+      "probe_family": "bell_local_parity_proxy",
+      "status": "NOT_QUALIFIED"
+    },
+    {
+      "probe_family": "structure_parity_proxy",
+      "status": "QUALIFIED"
+    }
+  ],
+  "report_version": "1.0.0",
+  "risk_assessment": {
+    "H1": {
+      "age_only": {
+        "auprc": 0.7330842973636013,
+        "auroc": 0.47512054001928644,
+        "brier": 0.1916566192822057,
+        "calibration_bins": [
+          {
+            "lower": 0.7000000000000001,
+            "mean_probability": 0.7380222257283193,
+            "n": 329,
+            "observed_rate": 0.7416413373860182,
+            "upper": 0.8
+          }
+        ],
+        "expected_calibration_error": 0.0036191116576989035,
+        "f1": 0.8516579406631762,
+        "n": 329,
+        "positives": 244,
+        "precision": 0.7416413373860182,
+        "recall": 1.0,
+        "threshold": 0.5
+      },
+      "basic_workload_aware": {
+        "auprc": 0.9720081010067544,
+        "auroc": 0.9324493731918998,
+        "brier": 0.08022812556704079,
+        "calibration_bins": [
+          {
+            "lower": 0.0,
+            "mean_probability": 0.06914505750952048,
+            "n": 15,
+            "observed_rate": 0.0,
+            "upper": 0.1
+          },
+          {
+            "lower": 0.1,
+            "mean_probability": 0.15303431967498535,
+            "n": 26,
+            "observed_rate": 0.038461538461538464,
+            "upper": 0.2
+          },
+          {
+            "lower": 0.2,
+            "mean_probability": 0.25044116100280184,
+            "n": 18,
+            "observed_rate": 0.1111111111111111,
+            "upper": 0.30000000000000004
+          },
+          {
+            "lower": 0.30000000000000004,
+            "mean_probability": 0.3672404048426707,
+            "n": 8,
+            "observed_rate": 0.375,
+            "upper": 0.4
+          },
+          {
+            "lower": 0.4,
+            "mean_probability": 0.46079598603755323,
+            "n": 12,
+            "observed_rate": 0.6666666666666666,
+            "upper": 0.5
+          },
+          {
+            "lower": 0.5,
+            "mean_probability": 0.5489463551390348,
+            "n": 14,
+            "observed_rate": 0.6428571428571429,
+            "upper": 0.6000000000000001
+          },
+          {
+            "lower": 0.6000000000000001,
+            "mean_probability": 0.6629603226337092,
+            "n": 15,
+            "observed_rate": 0.9333333333333333,
+            "upper": 0.7000000000000001
+          },
+          {
+            "lower": 0.7000000000000001,
+            "mean_probability": 0.7559521131732126,
+            "n": 22,
+            "observed_rate": 0.8636363636363636,
+            "upper": 0.8
+          },
+          {
+            "lower": 0.8,
+            "mean_probability": 0.8556981960139328,
+            "n": 39,
+            "observed_rate": 0.8205128205128205,
+            "upper": 0.9
+          },
+          {
+            "lower": 0.9,
+            "mean_probability": 0.976262302154001,
+            "n": 160,
+            "observed_rate": 0.975,
+            "upper": 1.0
+          }
+        ],
+        "expected_calibration_error": 0.05583626653182856,
+        "f1": 0.9311740890688259,
+        "n": 329,
+        "positives": 244,
+        "precision": 0.92,
+        "recall": 0.9426229508196722,
+        "threshold": 0.5
+      },
+      "calibration_only": {
+        "auprc": 0.9365487229636399,
+        "auroc": 0.8459498553519769,
+        "brier": 0.1450831837056384,
+        "calibration_bins": [
+          {
+            "lower": 0.5,
+            "mean_probability": 0.5489014997861975,
+            "n": 75,
+            "observed_rate": 0.36,
+            "upper": 0.6000000000000001
+          },
+          {
+            "lower": 0.6000000000000001,
+            "mean_probability": 0.6472364442358696,
+            "n": 73,
+            "observed_rate": 0.6438356164383562,
+            "upper": 0.7000000000000001
+          },
+          {
+            "lower": 0.7000000000000001,
+            "mean_probability": 0.7480790031058145,
+            "n": 50,
+            "observed_rate": 0.88,
+            "upper": 0.8
+          },
+          {
+            "lower": 0.8,
+            "mean_probability": 0.8536576781345505,
+            "n": 47,
+            "observed_rate": 0.9574468085106383,
+            "upper": 0.9
+          },
+          {
+            "lower": 0.9,
+            "mean_probability": 0.9614617674224859,
+            "n": 84,
+            "observed_rate": 0.9642857142857143,
+            "upper": 1.0
+          }
+        ],
+        "expected_calibration_error": 0.07941405295465008,
+        "f1": 0.8516579406631762,
+        "n": 329,
+        "positives": 244,
+        "precision": 0.7416413373860182,
+        "recall": 1.0,
+        "threshold": 0.5
+      },
+      "full_workload_aware": {
+        "auprc": 0.981270462214959,
+        "auroc": 0.9531822565091611,
+        "brier": 0.06835595857462895,
+        "calibration_bins": [
+          {
+            "lower": 0.0,
+            "mean_probability": 0.06693730645540852,
+            "n": 19,
+            "observed_rate": 0.0,
+            "upper": 0.1
+          },
+          {
+            "lower": 0.1,
+            "mean_probability": 0.14284636718675775,
+            "n": 27,
+            "observed_rate": 0.037037037037037035,
+            "upper": 0.2
+          },
+          {
+            "lower": 0.2,
+            "mean_probability": 0.24726764217373495,
+            "n": 19,
+            "observed_rate": 0.10526315789473684,
+            "upper": 0.30000000000000004
+          },
+          {
+            "lower": 0.30000000000000004,
+            "mean_probability": 0.35731170481688135,
+            "n": 7,
+            "observed_rate": 0.5714285714285714,
+            "upper": 0.4
+          },
+          {
+            "lower": 0.4,
+            "mean_probability": 0.45152461816461686,
+            "n": 12,
+            "observed_rate": 0.5833333333333334,
+            "upper": 0.5
+          },
+          {
+            "lower": 0.5,
+            "mean_probability": 0.5482072889536832,
+            "n": 7,
+            "observed_rate": 0.7142857142857143,
+            "upper": 0.6000000000000001
+          },
+          {
+            "lower": 0.6000000000000001,
+            "mean_probability": 0.6431595173077242,
+            "n": 14,
+            "observed_rate": 0.7857142857142857,
+            "upper": 0.7000000000000001
+          },
+          {
+            "lower": 0.7000000000000001,
+            "mean_probability": 0.7510035533609634,
+            "n": 18,
+            "observed_rate": 0.8888888888888888,
+            "upper": 0.8
+          },
+          {
+            "lower": 0.8,
+            "mean_probability": 0.854540978742873,
+            "n": 32,
+            "observed_rate": 0.84375,
+            "upper": 0.9
+          },
+          {
+            "lower": 0.9,
+            "mean_probability": 0.9831630920081471,
+            "n": 174,
+            "observed_rate": 0.9827586206896551,
+            "upper": 1.0
+          }
+        ],
+        "expected_calibration_error": 0.04852039419456198,
+        "f1": 0.9406952965235175,
+        "n": 329,
+        "positives": 244,
+        "precision": 0.9387755102040817,
+        "recall": 0.9426229508196722,
+        "threshold": 0.5
+      },
+      "random_forest_candidate": {
+        "auprc": 0.9911424123216678,
+        "auroc": 0.9755062680810029,
+        "brier": 0.054815473784338896,
+        "calibration_bins": [
+          {
+            "lower": 0.0,
+            "mean_probability": 0.05230482268200357,
+            "n": 53,
+            "observed_rate": 0.018867924528301886,
+            "upper": 0.1
+          },
+          {
+            "lower": 0.1,
+            "mean_probability": 0.13650625861551907,
+            "n": 10,
+            "observed_rate": 0.1,
+            "upper": 0.2
+          },
+          {
+            "lower": 0.2,
+            "mean_probability": 0.24952206978110567,
+            "n": 12,
+            "observed_rate": 0.3333333333333333,
+            "upper": 0.30000000000000004
+          },
+          {
+            "lower": 0.30000000000000004,
+            "mean_probability": 0.34593916828957966,
+            "n": 8,
+            "observed_rate": 0.5,
+            "upper": 0.4
+          },
+          {
+            "lower": 0.4,
+            "mean_probability": 0.44767974327129334,
+            "n": 4,
+            "observed_rate": 0.75,
+            "upper": 0.5
+          },
+          {
+            "lower": 0.5,
+            "mean_probability": 0.5608868889429037,
+            "n": 8,
+            "observed_rate": 0.75,
+            "upper": 0.6000000000000001
+          },
+          {
+            "lower": 0.6000000000000001,
+            "mean_probability": 0.6447024087021458,
+            "n": 8,
+            "observed_rate": 0.75,
+            "upper": 0.7000000000000001
+          },
+          {
+            "lower": 0.7000000000000001,
+            "mean_probability": 0.7361543061587356,
+            "n": 4,
+            "observed_rate": 1.0,
+            "upper": 0.8
+          },
+          {
+            "lower": 0.8,
+            "mean_probability": 0.8721000177656442,
+            "n": 16,
+            "observed_rate": 0.8125,
+            "upper": 0.9
+          },
+          {
+            "lower": 0.9,
+            "mean_probability": 0.9825998447003006,
+            "n": 206,
+            "observed_rate": 0.9805825242718447,
+            "upper": 1.0
+          }
+        ],
+        "expected_calibration_error": 0.031503214949067444,
+        "f1": 0.9506172839506174,
+        "n": 329,
+        "positives": 244,
+        "precision": 0.9545454545454546,
+        "recall": 0.9467213114754098,
+        "threshold": 0.5
+      }
+    },
+    "alpha": 0.05,
+    "domain_support_checks": {
+      "excessive_missingness": {
+        "caveats": [
+          "missingness_exceeds_model_support"
+        ],
+        "domain_status": "OUT_OF_DOMAIN",
+        "p_bad": null
+      },
+      "out_of_training_feature_range": {
+        "caveats": [
+          "feature_outside_training_range:two_qubit_gate_count"
+        ],
+        "domain_status": "LIMITED_SUPPORT",
+        "p_bad": 0.9999999999999993
+      },
+      "unseen_backend": {
+        "caveats": [
+          "backend_not_seen_in_training"
+        ],
+        "domain_status": "OUT_OF_DOMAIN",
+        "p_bad": null
+      },
+      "unseen_workload_family": {
+        "caveats": [
+          "workload_family_not_seen_in_training"
+        ],
+        "domain_status": "OUT_OF_DOMAIN",
+        "p_bad": null
+      }
+    },
+    "episode_count": 1800,
+    "epsilon": 0.05,
+    "reference_label_counts": {
+      "DEGRADED": 1214,
+      "INDETERMINATE": 159,
+      "NOT_EVALUATED": 0,
+      "WITHIN_TOLERANCE": 427
+    },
+    "seed": 20261129,
+    "study_id": "QSHIELD-ANALYTIC-TOY-PHASE7-10-001",
+    "target_shots": 32768
+  },
+  "section_provenance": {
+    "calibration_evidence": "SIMULATED",
+    "decision": "SIMULATED",
+    "diagnostic_result": "SIMULATED",
+    "qualifications": "SIMULATED",
+    "risk_assessment": "SIMULATED"
+  },
+  "team": "Ascendants"
+}

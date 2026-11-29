@@ -1,0 +1,15 @@
+{
+  "configurations": 72,
+  "repetitions_per_configuration": 2000,
+  "minimum_coverage": 0.99,
+  "maximum_coverage": 1.0,
+  "maximum_null_false_alarm_rate": 0.0,
+  "maximum_null_false_alarm_wilson95_upper": 0.001917047281252934,
+  "minimum_degraded_detection_rate": 0.9765,
+  "maximum_indeterminate_rate": 1.0,
+  "minimum_indeterminate_rate": 0.0,
+  "seed": 20261129,
+  "alpha": 0.05,
+  "epsilon": 0.05,
+  "degraded_true_tvd": 0.15
+}

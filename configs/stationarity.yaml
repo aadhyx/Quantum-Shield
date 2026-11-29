@@ -1,0 +1,32 @@
+config_version: 1
+status: CANDIDATE_PENDING_PHASE0_TEAM_SIGNOFF
+plan:
+  plan_id: phase4b-v1
+  comparison_method: pearson_chi_square_adjacent
+  correction_method: holm_bonferroni
+  block_interval_method: weissman_bonferroni
+  alpha: 0.05
+  epsilon: 0.05
+  min_expected_count: 5.0
+  ideal_probabilities: [0.5, 0.5]  # Illustrative only; benchmark-specific in real runs.
+block_design:
+  timestamp_format: ISO-8601-with-timezone-offset
+  ordering: chronological
+  overlap_allowed: false
+  partitioning: predeclared_before_measurement
+  shots_must_be_retained_per_block: true
+reporting:
+  report_aggregate_job_tvd: true
+  report_per_block_tvd: true
+  suppress_pooled_weissman_interval: true
+  non_significant_test_means_stationarity_proven: false
+assumptions:
+  comparison_sampling: independent_multinomial_samples_between_adjacent_blocks
+  within_block_sampling: independent_categorical_shots
+  low_expected_count_action: indeterminate
+notes:
+  - The Pearson chi-square homogeneity test is the predeclared Phase 4B baseline.
+  - Holm-Bonferroni controls family-wise error over adjacent comparisons in one episode.
+  - A non-significant result is not proof of stationarity.
+  - Block duration and boundaries must be chosen before looking at the measured outcomes.
+  - Simulator and hardware evidence must be stored and reported separately.

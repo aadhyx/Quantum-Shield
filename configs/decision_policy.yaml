@@ -1,0 +1,45 @@
+config_version: 1
+status: PRE_REGISTERED_CANDIDATE_REQUIRES_TEAM_SIGNOFF
+screening:
+  initial_p_bad_threshold: null
+  initial_uncertainty_threshold: null
+  threshold_selection_partition: validation
+  final_test_threshold_changes_forbidden: true
+recall_constraint:
+  metric: end_to_end_detection_recall
+  target: 0.90
+  confidence_level: 0.95
+  bound: one_sided_lower
+  evaluation_unit: non_overlapping_workload_time_group
+  selected_diagnostic_must_flag: true
+actions:
+  - PROCEED_WITH_EVIDENCE
+  - RUN_DIAGNOSTIC
+  - WITHHOLD
+selection:
+  qualified_status_only: QUALIFIED
+  match_fields: [workload_family, backend_name, noise_domain]
+  stale_qualification_action: WITHHOLD
+  unqualified_probe_action: WITHHOLD
+  risk_update_after_pass: forbidden_without_validated_conditional_model
+post_diagnostic_states:
+  - ANOMALY
+  - NO_ANOMALY_OBSERVED_WITHIN_SCOPE
+  - INCONCLUSIVE
+  - EXECUTION_FAILED
+  - STALE
+  - OUT_OF_DOMAIN
+cost_vector:
+  fields: [diagnostic_shots, probe_circuits, jobs, execution_seconds, queue_seconds]
+  primary_metric: shot_saving_vs_fixed_always_verify_portfolio
+  count_failed_and_cancelled_job_cost: true
+baselines:
+  B1: never_verify
+  B2: always_verify_fixed_portfolio
+  B3: calibration_age_threshold
+  B4: calibration_only
+  B5: full_workload_aware_qshield
+sentinel:
+  simulation: audit_every_episode
+  hardware: random_audit_policy_bypassed_and_escalated_episodes
+  inclusion_probabilities_required: true

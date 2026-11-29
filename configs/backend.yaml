@@ -1,0 +1,16 @@
+config_version: 1
+status: BACKEND_UNSELECTED
+execution:
+  mode: simulation_first
+  backend_name: null
+  backend_version: null
+  provider: null
+  hardware_enabled: false
+  credentials_required_for_import_or_tests: false
+  calibration_history_access: not_configured
+  hardware_budget_shots: null
+  hardware_budget_status: pending_backend_selection_and_authorization
+simulator:
+  preferred: qiskit_aer
+  simulator_version: "0.18.4"
+  qiskit_version: "2.6.2"

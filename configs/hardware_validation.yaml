@@ -1,0 +1,27 @@
+config_version: 1
+status: CONDITIONAL_NOT_ENABLED
+provider: ibm_quantum
+backend_name: null
+backend_version: null
+credentials_source: environment_or_provider_secret_store_only
+execution_enabled: false
+requires_explicit_review_approval: true
+maximum_jobs: null
+maximum_total_shots: null
+budget_reference: null
+required_provenance:
+  - calibration_snapshot_ids
+  - backend_and_target_version
+  - transpiled_circuit_hashes
+  - transpiler_settings_and_seed
+  - provider_job_ids
+  - submission_time
+  - execution_start_time
+  - completion_time
+  - shot_counts
+  - raw_counts_reference
+  - independent_sentinel_sampling_probability
+separation:
+  simulator_data_store: synthetic_simulation
+  hardware_data_store: hardware_observation
+  pooling_allowed: false

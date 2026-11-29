@@ -1,0 +1,5 @@
+Date: 2026-11-29
+Interpreter: Python 3.13.5
+Attempt: isolated venv install of exact pyproject pins qiskit==2.6.2 and qiskit-aer==0.18.4
+Outcome: pip could not obtain candidate distributions from the configured package index (reported no matching distribution; available versions: none).
+No repository dependency pin was changed. No alternate version was installed. Qiskit and Aer remain unavailable in this runtime.

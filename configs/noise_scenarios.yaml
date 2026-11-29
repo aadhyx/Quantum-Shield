@@ -1,0 +1,31 @@
+schema_version: "1.0.0"
+evidence_class: synthetic_simulator
+# Illustrative starting values only; calibrate and justify for each experiment.
+seed_schedule:
+  root_seed: 20261129
+  derivation: sha256_episode_role_seed
+shots_per_execution: 16384
+scenarios:
+  S0_STABLE: {mechanism: N0_NONE}
+  S1_GRADUAL_GATE: {mechanism: N1_DEPOLARIZING, p: 0.002, temporal: {mode: gradual, start_step: 0, duration_steps: 20, peak_multiplier: 5.0}}
+  S2_SUDDEN_GATE: {mechanism: N1_DEPOLARIZING, p: 0.002, temporal: {mode: abrupt, start_step: 10, peak_multiplier: 5.0}}
+  S3_ONE_COUPLER: {mechanism: N5_LOCALIZED_EDGE, p: 0.04, physical_edge: [0, 1]}
+  S4_READOUT: {mechanism: N2_READOUT, readout_p01: 0.03, readout_p10: 0.05}
+  S5_T1_T2: {mechanism: N3_THERMAL_T1_T2, t1: 80000.0, t2: 60000.0, gate_time: 100.0}
+  S6_MULTI_RESOURCE: {mechanism: N1_DEPOLARIZING, p: 0.008}
+  S7_SPIKE_RECOVERY: {mechanism: N1_DEPOLARIZING, p: 0.002, temporal: {mode: spike, start_step: 8, spike_width: 3, peak_multiplier: 8.0}}
+mechanisms:
+  - N1_DEPOLARIZING
+  - N2_READOUT
+  - N3_THERMAL_T1_T2
+  - N4_COHERENT_OVER_ROTATION
+  - N5_LOCALIZED_EDGE
+  - N6_CORRELATED_CONTEXT
+  - N7_TEMPORAL_DRIFT
+holdout_design:
+  axes: [parameter, mechanism, workload_family, physical_mapping, later_time_window]
+  split_policy: group_holdout
+  random_episode_split_allowed: false
+heldout_mechanism_examples:
+  N4_COHERENT_HELDOUT: {mechanism: N4_COHERENT_OVER_ROTATION, overrotation_rad: 0.03}
+  N6_CORRELATED_HELDOUT: {mechanism: N6_CORRELATED_CONTEXT, correlated_p: 0.01}

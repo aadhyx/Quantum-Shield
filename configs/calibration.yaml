@@ -1,0 +1,36 @@
+# Provider-neutral interchange and provenance policy. No freshness threshold is assumed.
+schema_version: "1.0.0"
+raw_storage:
+  format: canonical_json
+  content_address: sha256
+normalized_storage:
+  format: jsonl
+  record: CalibrationSnapshot
+required_payload_fields: [backend_name, properties]
+optional_payload_fields:
+  - backend_version
+  - snapshot_id
+  - snapshot_timestamp
+  - backend_updated_at
+  - source_system
+  - source_record_id
+property_fields:
+  required: [property_name, resource_id]
+  optional: [value, unit, property_timestamp, missing_status]
+missingness:
+  allowed_statuses: [OBSERVED, NOT_EXPOSED, RETRIEVAL_FAILED, NOT_APPLICABLE]
+  never_impute_missing_as_zero: true
+resource_id_conventions:
+  backend: backend
+  qubit: "qubit:<physical_qubit_index>"
+  edge: "edge:<lower_physical_qubit_index>-<higher_physical_qubit_index>"
+temporal_policy:
+  availability_timestamp: retrieved_at
+  reject_property_timestamp_after_prediction_time: true
+  preserve_backend_updated_at_separately: true
+  freshness_threshold: null
+features:
+  rolling_window_records: 5
+  variance: population
+  trend: ordinary_least_squares_per_hour
+  note: descriptive_defaults_only_not_validated_forecast_settings

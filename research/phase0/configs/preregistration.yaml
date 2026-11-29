@@ -1,0 +1,138 @@
+protocol:
+  id: QSHIELD-P0-2026-11-28-v0.1
+  version: 0.1.0
+  status: DRAFT_PENDING_TEAM_SIGNOFF
+  date: 2026-11-28
+  team: Ascendants
+  authors:
+    - Aadhesh M N
+    - Joshitha S S
+    - K Sanjhana
+
+research:
+  question: >-
+    Can a workload-aware policy use calibration history and lightweight,
+    circuit-relevant diagnostics to reduce verification cost while retaining
+    a pre-specified ability to detect degraded quantum-circuit executions?
+  hypotheses: [H1, H2, H3]
+  claim_scope: advisory_decision_support_only
+  hardware_evidence_claimed: false
+
+reference_target:
+  metric: full_distribution_TVD
+  formula: "0.5 * sum_z(abs(P_ideal[z] - P_device[z]))"
+  epsilon: 0.05
+  epsilon_scope: initial_1_to_4_qubit_full_distribution_benchmarks_only
+  alpha: 0.05
+  interval_method: weissman_conservative_radius
+  label_rules:
+    DEGRADED: "lower_bound > epsilon"
+    WITHIN_TOLERANCE: "upper_bound <= epsilon"
+    INDETERMINATE: "lower_bound <= epsilon < upper_bound"
+  indeterminate_policy: preserve_as_separate_label_never_coerce
+  initial_supported_measured_qubits: [1, 2, 3, 4]
+  initial_max_outcome_alphabet: 16
+  primary_reference_shots: 16384
+  statistical_stress_shots: [1024, 4096, 16384, 65536]
+  primary_reference_scope: simulation_first
+  hardware_shot_budget: null
+  hardware_budget_status: pending_backend_selection_and_authorization
+  stationarity_assumption: independent_categorical_shots_within_a_stationary_block
+
+policy_target:
+  end_to_end_recall_target_r0: 0.90
+  confidence_level: 0.95
+  confidence_bound: one_sided_lower
+  acceptance_metric: "P(screen_escalates AND selected_qualified_diagnostic_flags | target_degraded)"
+  minimum_zero_miss_independent_positive_episodes: 29
+  screening_recall_is_not_binding_metric: true
+
+split:
+  method: chronological_contiguous_windows
+  train_fraction: 0.60
+  validation_fraction: 0.20
+  test_fraction: 0.20
+  random_row_split_allowed: false
+  group_together:
+    - target_probe_pairs_from_same_noise_instance
+    - episodes_from_same_execution_block
+    - episodes_from_same_declared_calibration_window
+  model_and_threshold_selection: training_and_validation_only
+  final_test: locked_until_all_choices_frozen
+  challenge_holdouts:
+    - unseen_noise_parameters
+    - unseen_noise_mechanisms
+    - unseen_workload_families
+    - unseen_physical_mappings
+    - later_temporal_windows
+
+metrics:
+  H1_primary: [AUPRC]
+  H1_secondary: [AUROC, Brier, precision, recall, calibration_plots]
+  H2_primary: [end_to_end_recall_lower_bound, diagnostic_shot_saving]
+  H2_cost_vector: [N_shots, N_probe_circuits, N_jobs, T_execution, T_queue]
+  H3: [sensitivity, specificity, inconclusive_rate, evidence_coverage, cost, joint_miss_overlap]
+  required_reporting:
+    - workload_family
+    - physical_mapping
+    - time_window
+    - noise_mechanism
+    - backend_or_simulator_version
+    - indeterminate_rate
+
+baselines:
+  B1:
+    name: never_verify
+    diagnostic_shots: 0
+    unsupported_episode_action: abstain
+  B2:
+    name: always_verify_fixed_panel
+    primary_panel:
+      - bell_ZZ
+      - bell_XX
+      - one_predeclared_structure_matched_candidate_per_supported_family
+    bell_shots_per_basis: 4096
+    structure_probe_shots: 4096
+    workload_replay_in_primary_panel: false
+    workload_replay_reason: research_only_to_avoid_duplicating_target_workload_cost
+    panel_scope: supported_families_only_with_coverage_report
+  B3:
+    name: calibration_age_threshold
+    threshold_selection: validation_only
+  B4:
+    name: calibration_only
+    workload_features_included: false
+  B5:
+    name: full_qshield
+    requires_qualified_diagnostics: true
+
+cost_accounting:
+  primary_metric: "1 - qshield_diagnostic_shots / B2_always_verify_diagnostic_shots"
+  count_failed_or_cancelled_job_cost: true
+  failed_or_cancelled_job_is_successful_verification: false
+  fixed_denominator_before_final_test: true
+  count_fields: [N_shots, N_probe_circuits, N_jobs, T_execution, T_queue]
+
+multiple_windows:
+  initial_familywise_alpha: 0.05
+  initial_correction: bonferroni
+  per_window_alpha: "0.05 / number_of_predeclared_windows"
+
+provenance:
+  preserve_raw_counts: true
+  preserve_raw_provider_responses: true
+  preserve_missingness: true
+  preserve_failed_cancelled_jobs: true
+  separate_prediction_execution_times: true
+  simulation_and_hardware_data_separate: true
+
+signoff:
+  required: true
+  phase0_exit_gate_passed: false
+  pending:
+    - Aadhesh M N approval
+    - Joshitha S S approval
+    - K Sanjhana approval
+    - exact chronological timestamp boundaries after pilot registry freeze
+    - final synthetic seed schedule
+    - backend-specific hardware shot cap before Phase 11

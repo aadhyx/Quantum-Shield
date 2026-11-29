@@ -1,0 +1,29 @@
+config_version: 1
+status: CANDIDATE_PENDING_PHASE0_TEAM_SIGNOFF
+risk_thresholds:
+  p_bad_threshold: null
+  uncertainty_threshold: null
+  selection_method: validation_only
+  fixed_before_final_test: true
+recall:
+  target: 0.90
+  metric: end_to_end_detection_recall
+  confidence_level: 0.95
+  bound: one_sided_lower
+baselines:
+  B1: never_verify
+  B2: always_verify_fixed_panel
+  B3: calibration_age_threshold
+  B4: calibration_only
+  B5: full_workload_aware_qshield
+cost:
+  primary: diagnostic_shot_saving_vs_fixed_B2_panel
+  count_failed_or_cancelled_job_cost: true
+  failed_or_cancelled_job_is_successful_verification: false
+post_diagnostic_states:
+  - ANOMALY
+  - NO_ANOMALY_OBSERVED_WITHIN_SCOPE
+  - INCONCLUSIVE
+  - EXECUTION_FAILED
+  - STALE
+  - OUT_OF_DOMAIN

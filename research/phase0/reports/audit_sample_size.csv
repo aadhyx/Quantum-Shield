@@ -1,0 +1,5 @@
+assumed_degraded_prevalence,minimum_audit_episodes,expected_degraded_episodes,minimum_confirmed_positive_episodes,target_probability_of_at_least_minimum_positives,independence_assumption
+0.01,3834,38.34,29,0.95,independent episodes; known prevalence
+0.05,763,38.15,29,0.95,independent episodes; known prevalence
+0.1,379,37.90,29,0.95,independent episodes; known prevalence
+0.2,187,37.40,29,0.95,independent episodes; known prevalence

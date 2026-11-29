@@ -1,0 +1,25 @@
+Q-SHIELD 2.1 — Frontend Integration Validation
+Date: 2026-11-29
+
+INTEGRATION
+- Added a same-origin, loopback-only local HTTP service at src/qshield/api/server.py.
+- Added scripts/serve_frontend.py to serve frontend/dist and /api/v1/* on 127.0.0.1:4173.
+- The UI uses frontend/src/adapters/PythonApiAdapter.ts as its only HTTP boundary.
+- Uploaded JSON is validated with qshield.reporting.evidence.EvidenceReport.model_validate_json.
+- Invalid uploads return HTTP 422 and do not replace the current valid report.
+- Active evidence is held in process memory only; it is not persisted to disk.
+- JSON and CSV exports use the canonical EvidenceReport model serializers.
+- No experiment execution, Qiskit/Aer simulation, IBM Runtime call, or QPU submission is exposed.
+
+VALIDATION RESULTS
+- Python full suite: 159 passed, 2 skipped.
+- Frontend suite: 13 passed, 0 failed; TypeScript compilation passed.
+- Live HTTP smoke test: UI root, /api/v1/health, and /api/v1/overview returned HTTP 200.
+- Packaged wheel: built successfully; qshield.api modules were present and imported successfully from an installed wheel target.
+- The two skipped Python tests require the optional Qiskit/Aer dependencies and were not counted as passing quantum integration tests.
+
+LIMITATIONS
+- Headless Chromium did not complete in the build container. A manual browser check on the team's Arch Linux workstation remains necessary before external submission.
+- The local service is unauthenticated and must remain bound to loopback; do not expose it on a public network.
+- Uploads reset to the bundled sample after server restart.
+- The overall scientific research gate remains OPEN. Synthetic analytic-toy evidence is not Qiskit/Aer or physical-hardware evidence; H2 remains unestablished by the current feasibility results.
